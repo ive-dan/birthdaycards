@@ -23,7 +23,7 @@ const CARDS=[
  {
   "id": "wizard",
   "slug": "the-wizard",
-  "song": "vuma-dlozi-lami",
+  "song": "algo-riddim",
   "name": "The Wizard",
   "msg": [
    "You're someone I feel I should be much closer to than I currently am. You're one of the smartest people I know, with one of the best work ethics I've seen. And despite all that, you're still so down-to-earth and easygoing.",
