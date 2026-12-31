@@ -46,7 +46,11 @@ async function load(){
   ...Object.keys(au).map(n=>tick(fetch(`assets/${n}.mp3`).then(r=>{if(!r.ok)throw 0;return r.blob()}).then(b=>{if(au[n].paused)au[n].src=URL.createObjectURL(b)}))),
   tick(document.fonts.load('32px "Jersey 10"'))]),wait(45000)]);
  over=true;$('pct').textContent=first?'Tap to open ▼':'Tap to continue ▼';$('pct').classList.add('bob');
- addEventListener('click',()=>{try{ctx=new (window.AudioContext||window.webkitAudioContext)()}catch{}started=true;if(first){askTilt();open_(first)}else{song('menu');show('menu')}},{once:true})}
+ // iPhones can ignore taps on anything that doesn't look clickable
+ $('load').style.cursor=document.body.style.cursor='pointer';
+ // the handler sits on the page itself, and the loading screen gets one too so Safari treats it as tappable
+ const enter=()=>{document.body.onclick=$('load').onclick=null;document.body.style.cursor='';try{ctx=new (window.AudioContext||window.webkitAudioContext)()}catch{}started=true;if(first){askTilt();open_(first)}else{song('menu');show('menu')}};
+ document.body.onclick=enter;$('load').onclick=()=>{}}
 
 // Phone tilt. iPhones ask permission, and only after a tap.
 let gyro=null,base=null,asked=false;const DO=window.DeviceOrientationEvent;
@@ -63,7 +67,7 @@ CARDS.forEach((c,i)=>{const b=document.createElement('button');b.className='opt'
  b.onclick=async()=>{askTilt();play('start');song(c.song);lift(i);await wait(350);lift();go(c.slug);open_(c)};$('menu').append(b)});
 
 // Card
-const card=$('card'),hit=$('hit');let flipped=false,angle=0,x=0,y=0,o=.6,tx=0,ty=0,held=false,last=-1e4,start=[0,0];
+const card=$('card'),hit=$('hit');let flipped=false,angle=0,x=0,y=0,o=.6,tx=0,ty=0,held=false,last=-1e4,start=null;
 function setFlip(v){flipped=v;hit.style.touchAction=v?'auto':'none';$('tip').textContent=v?'Tap to flip back':'Tap to flip'}
 function open_(c){for(const [id,k] of [['ch','char'],['tt','title'],['fr','frame']])$(id).src=`assets/${k}_${c.id}.webp`;
  $('msg').replaceChildren(...[c.name,...c.msg].map((t,i)=>{const p=document.createElement('p');if(i==0){const b=document.createElement('b');b.textContent='To: ';p.append(b)}p.append(t);return p}));
@@ -75,8 +79,11 @@ onpopstate=()=>{if(!started)return;const c=cardAt();c?open_(c):openMenu()};
 function point(e){const r=hit.getBoundingClientRect();tx=clamp((e.clientX-r.left)/r.width*2-1);ty=clamp((e.clientY-r.top)/r.height*2-1);held=true;last=performance.now()}
 hit.onpointerdown=e=>{start=[e.clientX,e.clientY];if(!flipped){hit.setPointerCapture(e.pointerId);point(e)}};
 hit.onpointermove=e=>{if(!flipped)point(e)};
-hit.onpointerup=hit.onpointercancel=hit.onpointerleave=()=>{held=false;last=performance.now()};
-hit.onclick=e=>{if(Math.hypot(e.clientX-start[0],e.clientY-start[1])>12)return;play('teleport');setFlip(!flipped)};
+const release=()=>{held=false;last=performance.now()};
+hit.onpointerleave=release;
+hit.onpointercancel=()=>{start=null;release()};
+// a finger that moved less than 24px counts as a tap; more than that is a tilt or a scroll
+hit.onpointerup=e=>{release();const tap=start&&Math.hypot(e.clientX-start[0],e.clientY-start[1])<=24;start=null;if(tap){play('teleport');setFlip(!flipped)}};
 (function frame(t){
  if(flipped)tx=ty=0;else if(!held&&t-last>900){if(gyro)[tx,ty]=gyro;else{tx=Math.sin(t/1300)*.45;ty=Math.cos(t/1700)*.3}}
  x+=(tx-x)*.1;y+=(ty-y)*.1;o+=((flipped?0:held?1:.6)-o)*.1;angle+=((flipped?180:0)-angle)*.15;
