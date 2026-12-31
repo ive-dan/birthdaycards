@@ -17,7 +17,7 @@ const CARDS=[
   "msg": [
    "I don't even know where to start. I still remember when we first met and one of the first questions you asked me was whether my hair was real. LMAO.",
    "undoubtedly my favourite person, and one of the first friends I made after leaving uni and moving to Lagos. You've made me realise that there are people who are genuinely, unambiguously good and kind.",
-   "I'm so happy to see you grow, to see your smile get bigger, become more comfortable in your skin, achieve great things and pursue your dreams. Watching you flourish inspires me to do the same. I'm genuinely grateful to have you as a friend. Here's to many more years of friendship!"
+   "I'm so happy to see you grow, to see your smile get bigger, become more comfortable in your skin, achieve great things and pursue your dreams. Watching you flourish inspires me to do the same. I'm genuinely grateful to have you as a friend. Here's to many more years of friendship! PS: It is OKAY to ask for help, reach out more, you do not have to go through anything alone"
   ]
  },
  {
