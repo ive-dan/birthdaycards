@@ -36,13 +36,16 @@ const song=n=>{cue(n);music.play().catch(()=>{})};
 document.addEventListener('visibilitychange',()=>{if(!started)return;if(document.hidden)music.pause();else music.play().catch(()=>{})});
 let ctx;function beep(){if(!ctx)return;const o=ctx.createOscillator(),g=ctx.createGain(),t=ctx.currentTime;o.type='square';o.frequency.value=900;g.gain.setValueAtTime(.06,t);g.gain.exponentialRampToValueAtTime(.001,t+.05);o.connect(g).connect(ctx.destination);o.start(t);o.stop(t+.05)}
 
+// Holding on to the preloaded pictures stops the phone throwing them away before they're used.
+const kept=[];
+
 // Load everything first
 async function load(){
  cue(first?first.song:'menu');
  const imgs=['bg.png','stars.png','window.png','shape.png',...CARDS.map(c=>`icon_${c.id}.webp`),...(first?[first]:CARDS).flatMap(c=>['frame','char','title'].map(k=>`${k}_${c.id}.webp`))];
  let done=0,over=false;const total=imgs.length+4;
  const tick=p=>p.catch(()=>{}).then(()=>{done++;if(!over)$('pct').textContent=`Loading ${Math.round(done/total*100)}%`});
- await Promise.race([Promise.all([...imgs.map(n=>{const i=new Image();i.src='assets/'+n;return tick(i.decode())}),
+ await Promise.race([Promise.all([...imgs.map(n=>{const i=new Image();i.src='assets/'+n;kept.push(i);return tick(i.decode())}),
   ...Object.keys(au).map(n=>tick(fetch(`assets/${n}.mp3`).then(r=>{if(!r.ok)throw 0;return r.blob()}).then(b=>{if(au[n].paused)au[n].src=URL.createObjectURL(b)}))),
   tick(document.fonts.load('32px "Jersey 10"'))]),wait(45000)]);
  over=true;$('pct').textContent=first?'Tap to open ▼':'Tap to continue ▼';$('pct').classList.add('bob');
@@ -69,10 +72,17 @@ CARDS.forEach((c,i)=>{const b=document.createElement('button');b.className='opt'
 // Card
 const card=$('card'),hit=$('hit');let flipped=false,angle=0,x=0,y=0,o=.6,tx=0,ty=0,held=false,last=-1e4,start=null;
 function setFlip(v){flipped=v;hit.style.touchAction=v?'auto':'none';$('tip').textContent=v?'Tap to flip back':'Tap to flip'}
-function open_(c){for(const [id,k] of [['ch','char'],['tt','title'],['fr','frame']])$(id).src=`assets/${k}_${c.id}.webp`;
+// The card is only shown once its pictures are ready. "Loading..." appears if that takes a moment.
+const waiting=document.createElement('div');waiting.className='c';waiting.textContent='Loading...';waiting.hidden=true;
+waiting.style.cssText='top:0;height:100%;padding-top:420px;font-size:36px;background:#010211e6;z-index:5';$('st').append(waiting);
+let turn=0;
+async function open_(c){const t=++turn;for(const [id,k] of [['ch','char'],['tt','title'],['fr','frame']])$(id).src=`assets/${k}_${c.id}.webp`;
+ const slow=setTimeout(()=>waiting.hidden=false,150);
+ await Promise.race([Promise.all([...$('view').querySelectorAll('img')].map(i=>i.decode().catch(()=>{}))),wait(10000)]);
+ clearTimeout(slow);if(t!=turn)return;waiting.hidden=true;
  $('msg').replaceChildren(...[c.name,...c.msg].map((t,i)=>{const p=document.createElement('p');if(i==0){const b=document.createElement('b');b.textContent='To: ';p.append(b)}p.append(t);return p}));
  setFlip(false);angle=0;base=null;song(c.song);show('view');$('msg').scrollTop=0}
-const openMenu=()=>{song('menu');show('menu')};
+const openMenu=()=>{turn++;waiting.hidden=true;song('menu');show('menu')};
 $('back').onclick=()=>{play('start');go();openMenu()};
 // the phone's own back and forward buttons
 onpopstate=()=>{if(!started)return;const c=cardAt();c?open_(c):openMenu()};
