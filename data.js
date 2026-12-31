@@ -47,7 +47,7 @@ const CARDS=[
   "name": "The cool kid",
   "msg": [
    "We've known each other for years, but only really got to know each other recently. And even though it's only been a short while, I've enjoyed every bit of it.",
-   "You're one of those people I may not see often, but whenever we link up, it's always electric. I love how down-to-earth you are. No matter what, you never forget where you come from. I also love how you can be so calm one moment and an absolute mad person the next, depending on the occasion. You're honestly one of those people I low-key look up to, NGL."
+   "You're one of those people I may not see often, but whenever we link up, it's always electric. I love how down-to-earth you are. No matter what, you never forget where you come from. I also love how you can be so calm one moment and an absolute mad person the next, depending on the occasion. Your fashion sense, how you carry yourself , everything about you is so cool  You're honestly one of those people I low-key look up to, NGL."
   ]
  },
  {
