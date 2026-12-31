@@ -1,0 +1,22 @@
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Jersey 10',sans-serif;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-touch-callout:none}
+html{overflow:hidden}
+body{background:#000;height:100vh;overflow:hidden;color:#fff}
+#st{position:fixed;left:50%;top:50%;width:402px;height:874px;overflow:hidden;background:linear-gradient(#010211 30%,#05102d 85%)}
+.scr{position:absolute;inset:0;display:none}.scr.on{display:block}
+.c{position:absolute;width:100%;text-align:center}.bob{animation:bob .3s steps(2) infinite alternate}@keyframes bob{to{translate:0 -4px}}
+.opt{position:absolute;left:60px;width:282px;height:97px;border:8px solid transparent;border-radius:24px;background:#061130;color:#fff;font-size:32px;text-align:left;cursor:pointer;transition:.2s ease-out}
+.opt img{position:absolute;left:35px;top:26px;width:20px;height:29px;object-fit:cover;object-position:top;transition:.2s ease-out}.opt span{position:absolute;left:61px;top:24px;line-height:1;white-space:nowrap;transition:.2s ease-out}
+.opt.on{left:52px;width:298px;border-color:#147cff;z-index:2}.opt.on img{left:32px;top:-52px;width:47px;height:112px}.opt.on span{left:108px}
+#back{position:absolute;left:24px;top:32px;padding:6px 22px;font-size:20px;color:#fff;border:1px solid #fff;border-radius:99px;background:linear-gradient(#5a95ff 12%,#2472ff 12%)}
+#hit{position:absolute;left:21px;top:164px;width:360px;height:521px;perspective:900px;touch-action:none;cursor:pointer}
+/* Holo layering (rainbow bands, scanlines, glare, colour-dodge) adapted from simeydotme/pokemon-cards-css, GPL-3.0 */
+#card{--px:0;--py:0;--mx:50%;--my:50%;--o:.6;--f:0deg;position:relative;width:100%;height:100%;isolation:isolate;transform:rotateY(calc(var(--px)*18deg + var(--f))) rotateX(calc(var(--py)*-18deg))}
+#card>*,#card .win>*{position:absolute;pointer-events:none}
+.full{inset:0;width:100%;height:100%}
+.win{-webkit-mask:url(assets/window.png) 0/100% 100%;mask:url(assets/window.png) 0/100% 100%;overflow:hidden}
+.fx{inset:0;-webkit-mask:url(assets/shape.png) 0/100% 100%;mask:url(assets/shape.png) 0/100% 100%}
+.shine{background:repeating-linear-gradient(90deg,#000 0 2px,#666 2px 4px),repeating-linear-gradient(110deg,#c08bff,#5cd0ff 5%,#7dffb0 10%,#ffd36e 15%,#ff5f8f 20%,#c08bff 25%);background-size:cover,300% 300%;background-position:center,calc(100% - var(--mx)) calc(100% - var(--my));background-blend-mode:overlay;mix-blend-mode:color-dodge;filter:brightness(.75) contrast(1.5);opacity:calc(var(--o)*.45)}
+.glitter{background:url(assets/stars.png) var(--mx) var(--my)/55%;mix-blend-mode:color-dodge;opacity:var(--o)}
+.glare{background:radial-gradient(farthest-corner circle at var(--mx) var(--my),#fffc 0,#fff3 25%,#0007 100%);mix-blend-mode:overlay;opacity:var(--o)}
+.msg{display:none;left:14.5%;top:7.5%;width:71%;height:76%;overflow-y:auto;font-size:16px;line-height:1.15}.msg p{margin-bottom:10px}.msg b{font-weight:400;color:#bb9ea0}
+#card.back .msg{display:block;pointer-events:auto;touch-action:pan-y}#card.back #ch,#card.back #tt,#card.back .fx{display:none}
