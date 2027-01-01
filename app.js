@@ -8,7 +8,7 @@ document.body.insertAdjacentHTML('afterbegin',`<main id="st">
    <img src="assets/bg.png" alt="" style="inset:-4%;width:108%;height:108%;translate:calc(var(--px)*-1%) calc(var(--py)*-1%)">
    <img src="assets/stars.png" alt="" style="left:9%;top:2%;width:84%;height:87%;translate:calc(var(--px)*-5%) calc(var(--py)*-4%)">
    <img class="full" id="ch" alt="" style="scale:1.04;translate:calc(var(--px)*3.5%) calc(var(--py)*2%)">
-   <img class="full" id="tt" alt="">
+   <img class="full" id="tt" alt="" style="translate:calc(var(--px)*5%) calc(var(--py)*3%)">
    <div class="msg" id="msg"></div>
   </div>
   <img class="full" id="fr" alt="">
