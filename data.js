@@ -56,7 +56,7 @@ const CARDS=[
   "song": "intimidated",
   "name": "The Writer",
   "msg": [
-   "We only became friends this year, but somehow it feels like I've known you forever. You're genuinely so cool. I love your fashion sense, your brains, and the fact that you always seem to have a plug for absolutely everything. LMAO.",
+   "We only became friends this year, but somehow it feels like I've known you forever. You're genuinely so cool. I love your fashion sense, you are so down to earth, so talented and the fact that you always seem to have a plug for absolutely everything. LMAO.",
    "I'm looking forward to getting to know you better and seeing where this friendship goes. Here's to more memories and getting to explore our friendship even more. Cheers!"
   ]
  },
@@ -67,7 +67,7 @@ const CARDS=[
   "name": "The Lover boy",
   "msg": [
    "My baby! I hate that we're no longer as close as we used to be back when we were all still Ikoyi boys. You're such a crazy dude, and I genuinely don't know where you get all that energy from. I really want to know how to stay so confident and how you make it look easy.",
-   "I miss you so much, and I really hope next year is different and we get to spend more time in each other's space. We need to be more in each other's faces!"
+   "I miss you so much, and I really hope next year is different and we get to spend more time in each other's space. We need to be more in each other's faces!",
    "I also wish and pray make you blow so we can buy birkins"
   ]
  }
