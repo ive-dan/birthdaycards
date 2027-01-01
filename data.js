@@ -66,8 +66,9 @@ const CARDS=[
   "song": "mojabi-ghost",
   "name": "The Lover boy",
   "msg": [
-   "My baby! I hate that we're no longer as close as we used to be back when we were all still Ikoyi boys. You're such a crazy dude, and I genuinely don't know where you get all that energy from. Your confidence is unmatched.",
+   "My baby! I hate that we're no longer as close as we used to be back when we were all still Ikoyi boys. You're such a crazy dude, and I genuinely don't know where you get all that energy from. I really want to know how to stay so confident and how you make it look easy.",
    "I miss you so much, and I really hope next year is different and we get to spend more time in each other's space. We need to be more in each other's faces!"
+   "I also wish and pray make you blow so we can buy birkins"
   ]
  }
 ];
